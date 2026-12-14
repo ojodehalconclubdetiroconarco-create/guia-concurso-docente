@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de estudio · Concurso Docente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f2ec;--card:#fff;--ink:#1f2328;--muted:#646c76;--line:#e5e1d6;--soft:#f0ede5;
+  --brand:#1d5c4d;--brand-soft:#e1efe8;--accent:#d9480f;--accent-soft:#fff0e6;
+  --ok:#2b8a3e;--ok-soft:#e6f6ea;--bad:#c92a2a;--bad-soft:#fdeaea;--warn:#e8a200;--warn-soft:#fff6d9;
+  --r:18px;--shadow:0 2px 0 rgba(0,0,0,.04),0 6px 18px rgba(30,30,20,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#121518;--card:#1c2024;--ink:#eceae4;--muted:#a1a8b0;--line:#2e343a;--soft:#232830;
+  --brand:#63c3a2;--brand-soft:#1c3430;--accent:#ff8a4c;--accent-soft:#3a2418;
+  --ok:#5fd08a;--ok-soft:#183323;--bad:#ff8a80;--bad-soft:#3a1d1c;--warn:#f5c542;--warn-soft:#3a3115;--shadow:none}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Nunito,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+button{font-family:inherit}
+main{max-width:760px;margin:0 auto;padding:14px 14px 110px}
+.view{display:none;animation:fade .25s ease}.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h2{font-size:1.25rem;margin:6px 0 12px;font-weight:900}
+h3{font-size:1.02rem;margin:0 0 10px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
+.muted{color:var(--muted);font-size:.9rem}
+.btn{border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:11px 16px;border-radius:12px;font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.97)}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.full{width:100%}
+.btn:disabled{opacity:.45}
+@media (prefers-color-scheme:dark){.btn.p{color:#0f201b}}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.75rem;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+
+/* nav inferior */
+.tabbar{position:fixed;bottom:0;left:0;right:0;z-index:20;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1;background:none;border:0;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;font-size:.72rem;font-weight:700;padding:6px 0;cursor:pointer;border-radius:12px}
+.tabbar button .ic{font-size:1.35rem;line-height:1;filter:grayscale(1);opacity:.7}
+.tabbar button.on{color:var(--brand)}
+.tabbar button.on .ic{filter:none;opacity:1;transform:translateY(-1px)}
+
+/* hero */
+.hero{background:linear-gradient(135deg,#1d5c4d,#2f7d63 60%,#3e8e6e);color:#fff;border:0;position:relative;overflow:hidden}
+@media (prefers-color-scheme:dark){.hero{background:linear-gradient(135deg,#123a31,#1d5545)}}
+.hero:after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero .top{display:flex;gap:16px;align-items:center}
+.hero h1{margin:0;font-size:1.3rem;font-weight:900;line-height:1.2}
+.hero p{margin:4px 0 0;opacity:.85;font-size:.88rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:rgba(255,255,255,.13);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.3rem;font-weight:900}
+.stat span{font-size:.75rem;opacity:.85}
+.lvl{margin-top:12px;font-size:.8rem;opacity:.9}
+.lvlbar{height:8px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden;margin-top:4px}
+.lvlbar div{height:100%;background:#ffd166;border-radius:99px;transition:width .5s}
+.ring text{font-family:Nunito,sans-serif}
+
+/* barras de dominio */
+.mbar{display:flex;align-items:center;gap:10px;margin:10px 0;cursor:pointer}
+.mbar .ico{flex:0 0 34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.mbar .nm{flex:1;min-width:0}
+.mbar .nm b{display:block;font-size:.88rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:9px;background:var(--soft);border-radius:99px;overflow:hidden;margin-top:3px}
+.track div{height:100%;border-radius:99px;transition:width .6s}
+.mbar .pc{font-weight:900;font-size:.85rem;width:42px;text-align:right}
+
+/* insignias */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:10px}
+.badge{text-align:center;padding:12px 6px;border-radius:14px;background:var(--soft);font-size:.74rem;font-weight:700;color:var(--muted)}
+.badge .e{font-size:1.9rem;display:block;margin-bottom:4px;filter:grayscale(1);opacity:.35}
+.badge.on{background:var(--warn-soft);color:var(--ink)}
+.badge.on .e{filter:none;opacity:1}
+
+/* lista de temas */
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;cursor:pointer;position:relative;box-shadow:var(--shadow);transition:transform .12s;text-align:left;color:var(--ink)}
+.tcard:active{transform:scale(.97)}
+.tcard .ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:10px}
+.tcard b{display:block;font-size:.93rem;line-height:1.25}
+.tcard span{display:block;font-size:.76rem;color:var(--muted);margin-top:3px;line-height:1.3}
+.tcard .mini{position:absolute;top:12px;right:12px}
+.tcard .done{position:absolute;bottom:10px;right:12px;font-size:.9rem}
+
+/* detalle */
+.back{background:none;border:0;color:var(--brand);font-weight:800;font-size:.95rem;padding:6px 0;cursor:pointer}
+.dhead{border-radius:var(--r);padding:18px;color:#fff;margin-bottom:14px}
+.dhead small{opacity:.85;font-weight:700}
+.dhead h2{color:#fff;margin:4px 0 2px;font-size:1.35rem}
+.dhead p{margin:0;opacity:.9;font-size:.9rem}
+.idea{font-size:1rem}
+.pts{list-style:none;margin:0;padding:0}
+.pts li{position:relative;padding:9px 0 9px 30px;border-bottom:1px dashed var(--line);font-size:.94rem}
+.pts li:last-child{border:0}
+.pts li:before{content:"";position:absolute;left:4px;top:15px;width:12px;height:12px;border-radius:4px;background:var(--tc,var(--brand));opacity:.85}
+.cifras{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.cifra{border:1.5px dashed var(--line);border-radius:14px;padding:12px;cursor:pointer;min-height:92px;display:flex;flex-direction:column;justify-content:center;text-align:center;transition:all .2s;background:var(--card);color:var(--ink)}
+.cifra .q{font-size:.8rem;color:var(--muted);line-height:1.3}
+.cifra .a{font-size:1.5rem;font-weight:900;color:var(--tc,var(--accent));display:none;margin-top:4px}
+.cifra .h{font-size:.7rem;color:var(--muted);margin-top:6px}
+.cifra.show{border-style:solid;border-color:var(--tc,var(--accent));background:var(--soft)}
+.cifra.show .a{display:block}.cifra.show .h{display:none}
+.ojo{background:var(--accent-soft);border-radius:14px;padding:14px;font-size:.93rem;display:flex;gap:10px}
+.ojo .e{font-size:1.4rem}
+.cta{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px}
+
+/* visuales */
+.vt{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:4px 0 10px}
+.stairs{display:flex;align-items:flex-end;gap:8px;height:190px;margin-bottom:10px}
+.st{flex:1;border-radius:12px 12px 4px 4px;color:#fff;padding:10px 8px;display:flex;flex-direction:column;justify-content:flex-start;font-size:.75rem;line-height:1.25;animation:grow .7s ease both;transform-origin:bottom}
+.st b{font-size:.95rem;font-weight:900;margin-bottom:4px}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.niv{display:flex;gap:6px;align-items:center;font-size:.85rem;margin-bottom:18px;flex-wrap:wrap}
+.niv i{font-style:normal;font-weight:900;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--soft)}
+.tl{display:flex;flex-direction:column;gap:0;position:relative;padding-left:6px}
+.tl div{position:relative;padding:6px 0 14px 28px;font-size:.9rem}
+.tl div:before{content:attr(data-n);position:absolute;left:0;top:4px;width:22px;height:22px;border-radius:50%;background:var(--tc);color:#fff;font-size:.72rem;font-weight:900;display:flex;align-items:center;justify-content:center;z-index:1}
+.tl div:after{content:"";position:absolute;left:10px;top:24px;bottom:0;width:2px;background:var(--line)}
+.tl div:last-child:after{display:none}
+.tl em{font-style:normal;color:var(--muted);font-size:.8rem}
+.grades{display:flex;border-radius:12px;overflow:hidden;margin-bottom:6px;height:64px}
+.grades div{display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;font-size:.72rem;text-align:center;line-height:1.2;padding:2px}
+.grades b{font-size:.85rem}
+.gnum{display:flex;font-size:.66rem;color:var(--muted);margin-bottom:18px}
+.gnum span{flex:1;text-align:center}
+.gob{display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;font-size:.82rem}
+.gob div{border-radius:12px;padding:10px;background:var(--soft)}
+.gob .r{grid-column:1/3;background:var(--tc);color:#fff;font-weight:800}
+.ges{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative}
+.ges div{border-radius:14px;padding:14px 10px;background:var(--soft);font-size:.82rem;text-align:center;min-height:88px}
+.ges div b{display:block;font-size:1.3rem}
+.ges .c{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:70px;height:70px;border-radius:50%;background:var(--tc);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;min-height:0;padding:0;border:5px solid var(--card);font-size:1rem}
+.esc div{display:flex;align-items:center;gap:8px;margin-bottom:7px;font-size:.82rem}
+.esc span.b{height:30px;border-radius:8px;color:#fff;font-weight:800;display:flex;align-items:center;padding:0 10px;animation:grow2 .7s ease both;transform-origin:left}
+@keyframes grow2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.circ{position:relative;height:200px;margin:14px 0 4px}
+.circ div{position:absolute;left:50%;transform:translateX(-50%);border-radius:50%;display:flex;justify-content:center;font-size:.78rem;font-weight:800;color:#fff;padding-top:8px}
+.sem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:16px}
+.sem div{border-radius:14px;padding:12px 8px;font-size:.76rem;line-height:1.3;text-align:center;color:var(--ink)}
+.sem b{display:block;font-size:1.05rem;margin:2px 0 4px}
+.sem .l{width:26px;height:26px;border-radius:50%;margin:0 auto 4px;box-shadow:0 0 0 4px rgba(0,0,0,.06)}
+.flow{display:flex;align-items:center;gap:4px;flex-wrap:wrap;font-size:.82rem;font-weight:800}
+.flow span{background:var(--soft);border-radius:10px;padding:8px 10px}
+.flow i{font-style:normal;color:var(--muted)}
+.ruler{position:relative;margin:8px 0 6px}
+.rrow{position:relative;height:34px;margin-bottom:6px}
+.rrow div{position:absolute;top:0;bottom:0;border-radius:9px;color:#fff;font-size:.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.axis{position:relative;height:22px;border-top:2px solid var(--line);font-size:.7rem;color:var(--muted)}
+.axis span{position:absolute;top:2px;transform:translateX(-50%)}
+.mk{position:relative;height:40px;margin-top:4px}
+.mk div{position:absolute;transform:translateX(-50%);font-size:.7rem;text-align:center;line-height:1.2;color:var(--ink)}
+.mk div b{display:block;color:var(--tc);font-size:.9rem}
+.cyc{display:flex;flex-direction:column;gap:6px}
+.cyc div{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:12px;padding:10px;font-size:.85rem}
+.cyc div b{flex:0 0 28px;height:28px;border-radius:50%;background:var(--tc);color:#fff;display:flex;align-items:center;justify-content:center;font-size:.8rem}
+.loop{text-align:center;font-weight:800;color:var(--tc);font-size:.85rem;margin-top:6px}
+.fun{display:flex;flex-direction:column;align-items:center;gap:6px}
+.fun div{color:#fff;border-radius:12px;padding:12px;text-align:center;font-size:.8rem;line-height:1.3}
+.fun b{display:block;font-size:.98rem}
+
+/* juegos */
+.games{display:grid;gap:12px}
+.game{display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;width:100%;color:var(--ink)}
+.game .gi{flex:0 0 56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:1.8rem}
+.game b{display:block;font-size:1rem}
+.game span{font-size:.83rem;color:var(--muted)}
+.stars{color:var(--warn);font-size:.95rem;letter-spacing:1px}
+.scen{font-size:1.05rem;font-weight:700;min-height:90px;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px}
+.tipos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tipo{border:0;border-radius:14px;padding:14px 6px;font-weight:900;font-size:1rem;color:#fff;cursor:pointer}
+.tipo small{display:block;font-weight:600;font-size:.68rem;opacity:.9}
+.fb{border-radius:12px;padding:12px;margin-top:12px;font-size:.9rem}
+.fb.ok{background:var(--ok-soft)}.fb.bad{background:var(--bad-soft)}
+.pool,.done-list{display:flex;flex-direction:column;gap:8px}
+.it{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px;font-size:.92rem;font-weight:700;cursor:pointer;text-align:left}
+.it.okk{background:var(--ok-soft);border-color:var(--ok);cursor:default}
+.shake{animation:shake .35s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.match .col{display:flex;flex-direction:column;gap:8px}
+.mt{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px;font-size:.82rem;font-weight:700;cursor:pointer;min-height:54px;text-align:center}
+.mt.sel{border-color:var(--brand);background:var(--brand-soft)}
+.mt.okk{border-color:var(--ok);background:var(--ok-soft);opacity:.6;cursor:default}
+.mt.err{border-color:var(--bad);background:var(--bad-soft)}
+
+/* tarjetas */
+select{width:100%;padding:11px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:.95rem;font-family:inherit;font-weight:600}
+.tog{display:flex;align-items:center;gap:8px;font-size:.9rem;margin:10px 0 14px;cursor:pointer}
+.tog input{width:20px;height:20px;accent-color:var(--brand)}
+.flip{perspective:1100px;height:280px;cursor:pointer;margin-bottom:12px}
+.inner{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.3,.7,.3,1);transform-style:preserve-3d}
+.flip.on .inner{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:24px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:var(--shadow)}
+.front{background:var(--card);border:1.5px solid var(--line)}
+.face.bk2{color:#fff;transform:rotateY(180deg)}
+.face small{position:absolute;top:14px;left:16px;right:16px;font-size:.74rem;font-weight:800;opacity:.75;text-align:left}
+.face p{margin:0;font-size:1.12rem;font-weight:700}
+.bk2 p{font-size:1rem;font-weight:600}
+.face .hint{position:absolute;bottom:14px;font-size:.75rem;opacity:.6}
+.kstate{position:absolute;top:12px;right:14px;font-size:1.1rem}
+.know{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.know .btn{padding:13px}
+.know .r{border-color:var(--warn);color:var(--ink)}
+.know .k{border-color:var(--ok);color:var(--ink)}
+
+/* quiz */
+.qtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qbar{display:flex;gap:3px;margin-bottom:14px}
+.qbar span{flex:1;height:6px;border-radius:9px;background:var(--soft)}
+.qbar span.ok{background:var(--ok)}.qbar span.bad{background:var(--bad)}.qbar span.cur{background:var(--brand)}
+.qq{font-size:1.05rem;font-weight:700;margin:4px 0 14px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:12px;border-radius:14px;margin-bottom:8px;font-size:.93rem;cursor:pointer}
+.opt .L{flex:0 0 26px;height:26px;border-radius:8px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.8rem}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}.opt.ok .L{background:var(--ok);color:#fff}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}.opt.bad .L{background:var(--bad);color:#fff}
+.qopts{display:grid;gap:8px}
+.qopt{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 14px;font-weight:700;cursor:pointer;font-size:.92rem;text-align:left}
+.qopt span{font-size:.78rem;color:var(--muted);font-weight:600}
+.rev{border-top:1px solid var(--line);padding:10px 0;font-size:.88rem}
+
+/* toast y modal */
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#1f2328;color:#fff;padding:10px 16px;border-radius:14px;font-weight:800;font-size:.9rem;opacity:0;transition:all .3s;z-index:50;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:60;padding:20px}
+.modal.on{display:flex}
+.modal .card{max-width:360px;width:100%}
+.save{display:flex;align-items:center;gap:8px;font-size:.82rem;color:var(--muted)}
+.save i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.save.cloud i{background:var(--ok)}.save.local i{background:var(--warn)}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:.72rem;text-transform:uppercase;color:var(--muted)}
+details summary{cursor:pointer;font-weight:800;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.weights{display:flex;height:30px;border-radius:9px;overflow:hidden;margin:12px 0 6px;font-size:.72rem;font-weight:800;color:#fff}
+.weights div{display:flex;align-items:center;justify-content:center}
+</style>
+</head>
+<body>
+<main>
+  <section class="view on" id="v-inicio"></section>
+  <section class="view" id="v-temas"></section>
+  <section class="view" id="v-tema"></section>
+  <section class="view" id="v-juegos"></section>
+  <section class="view" id="v-juego"></section>
+  <section class="view" id="v-tarjetas"></section>
+  <section class="view" id="v-quiz"></section>
+</main>
+
+<nav class="tabbar" id="tabbar">
+  <button data-v="inicio" class="on"><span class="ic">🏠</span>Inicio</button>
+  <button data-v="temas"><span class="ic">📚</span>Temas</button>
+  <button data-v="juegos"><span class="ic">🎮</span>Juegos</button>
+  <button data-v="tarjetas"><span class="ic">🃏</span>Tarjetas</button>
+  <button data-v="quiz"><span class="ic">✏️</span>Quiz</button>
+</nav>
+
+<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="card" id="mcard"></div></div>
+
+<script>
+// ======================= CONTENIDO =======================
+const TEMAS = [
+{id:"1278",ico:"🎓",c:"#1d5c4d",titulo:"Decreto Ley 1278 de 2002",corto:"Decreto 1278",sub:"Estatuto de Profesionalización Docente",
+ vis:`<div class="vt">Escalafón: 3 grados según tu formación</div>
+ <div class="stairs"><div class="st" style="height:45%;background:#6aa995"><b>Grado 1</b>Normalista superior o tecnólogo en educación</div><div class="st" style="height:70%;background:#3f8a72;animation-delay:.15s"><b>Grado 2</b>Licenciado o profesional con pedagogía</div><div class="st" style="height:100%;background:#1d5c4d;animation-delay:.3s"><b>Grado 3</b>Maestría o doctorado</div></div>
+ <div class="niv">Cada grado tiene 4 niveles salariales: <i>A</i><i>B</i><i>C</i><i>D</i></div>
+ <div class="vt">Ruta de ingreso a la carrera</div>
+ <div class="tl"><div data-n="1">Concurso de méritos</div><div data-n="2">Lista de elegibles</div><div data-n="3">Período de prueba <em>· hasta terminar el año escolar, mínimo 4 meses</em></div><div data-n="4">Evaluación <em>· docentes ≥ 60 %, directivos ≥ 70 %</em></div><div data-n="5">Inscripción en el Escalafón ✅</div></div>`,
+ idea:"Regula la relación entre el Estado y los educadores oficiales de preescolar, básica y media que ingresaron desde 2002. Su eje es el mérito, ya que se entra por concurso, se permanece según la evaluación y se asciende demostrando competencias.",
+ puntos:["Aplica a docentes y directivos docentes vinculados a partir de su vigencia; quienes ingresaron antes siguen con el Decreto 2277 de 1979 (escalafón de 14 grados).","Directivos docentes son el rector o director rural, el coordinador, el supervisor educativo y el director de núcleo.","El profesional no licenciado debe acreditar, al terminar el período de prueba, un programa de pedagogía o un posgrado en educación.","Tipos de evaluación: de período de prueba, ordinaria anual de desempeño y de competencias (para ascender de grado o reubicarse de nivel).","Dos evaluaciones anuales de desempeño no satisfactorias consecutivas llevan a la exclusión del escalafón y al retiro del servicio."],
+ cifras:[["3","¿Cuántos grados tiene el escalafón?"],["4","¿Cuántos niveles salariales hay por grado?"],["60 %","Mínimo de un docente en período de prueba"],["70 %","Mínimo de un directivo en período de prueba"],["+80 %","Puntaje para ascender en la evaluación de competencias"],["4 meses","Duración mínima del período de prueba"]],
+ ojo:"No confundas el 1278 (3 grados, mérito) con el 2277 de 1979 (14 grados). Suelen preguntar qué pasa con dos evaluaciones anuales no satisfactorias seguidas: el docente es retirado del servicio.",
+ tarjetas:[["¿Qué regula el Decreto Ley 1278 de 2002?","El Estatuto de Profesionalización Docente, es decir, la relación del Estado con los educadores oficiales de preescolar, básica y media."],["¿Cuántos grados y niveles salariales tiene el escalafón del 1278?","3 grados (según formación académica) y 4 niveles salariales: A, B, C y D."],["¿Cuánto dura el período de prueba?","Hasta culminar el año escolar en el que fue nombrado, siempre que sean al menos 4 meses."],["Puntaje mínimo para superar el período de prueba","60 % para docentes y 70 % para directivos docentes."],["¿Qué debe acreditar un profesional no licenciado?","Un programa de pedagogía o un posgrado en educación, al término del período de prueba."],["¿Qué pasa con dos evaluaciones anuales no satisfactorias seguidas?","El educador es excluido del escalafón y retirado del servicio."]]},
+{id:"115",ico:"🏫",c:"#1864ab",titulo:"Ley 115 de 1994",corto:"Ley 115",sub:"Ley General de Educación",
+ vis:`<div class="vt">Niveles de la educación formal</div>
+ <div class="grades"><div style="flex:1;background:#74c0fc"><b>Pre</b>Transición</div><div style="flex:5;background:#339af0"><b>Básica primaria</b>5 grados</div><div style="flex:4;background:#1c7ed6"><b>Básica secundaria</b>4 grados</div><div style="flex:2;background:#1864ab"><b>Media</b>2 grados</div></div>
+ <div class="gnum"><span style="flex:1">0</span><span style="flex:5">1.° – 5.°</span><span style="flex:4">6.° – 9.°</span><span style="flex:2">10.° – 11.°</span></div>
+ <div class="vt">Gobierno escolar (art. 142)</div>
+ <div class="gob"><div class="r">👤 Rector · representante legal y ejecutor de decisiones</div><div><b>Consejo directivo</b><br>dirección y participación</div><div><b>Consejo académico</b><br>orientación pedagógica</div></div>`,
+ idea:"Es la ley marco del servicio educativo en Colombia; define los fines de la educación, los niveles, las áreas obligatorias, el PEI y el gobierno escolar.",
+ puntos:["El artículo 5 establece 13 fines de la educación.","El artículo 23 fija 9 áreas obligatorias y fundamentales: ciencias naturales y educación ambiental; ciencias sociales, historia, geografía, constitución política y democracia; educación artística y cultural; ética y valores humanos; educación física, recreación y deportes; educación religiosa; humanidades, lengua castellana e idiomas extranjeros; matemáticas; tecnología e informática.","En la media académica se suman ciencias económicas, ciencias políticas y filosofía (art. 31).","El artículo 73 ordena el PEI y el artículo 77 da autonomía escolar para organizar el plan de estudios dentro de los lineamientos del MEN.","Además del gobierno escolar existen el personero estudiantil (estudiante del último grado), el consejo de estudiantes y el manual de convivencia (art. 87).","La educación religiosa es obligatoria para la institución, pero ningún estudiante puede ser obligado a recibirla."],
+ cifras:[["13","Fines de la educación (art. 5)"],["9","Áreas obligatorias (art. 23)"],["9","Grados de la básica"],["2","Grados de la media"],["3","Órganos del gobierno escolar"],["Art. 73","Artículo que crea el PEI"]],
+ ojo:"Preguntas típicas: quién preside el consejo directivo (el rector), qué órgano orienta lo pedagógico (el consejo académico) y si un estudiante puede negarse a recibir educación religiosa (sí puede).",
+ tarjetas:[["¿Cómo se organiza la educación básica?","9 grados: primaria (1.° a 5.°) y secundaria (6.° a 9.°)."],["¿Cuántas áreas obligatorias y fundamentales hay y en qué artículo?","9 áreas, en el artículo 23 de la Ley 115."],["¿Quiénes conforman el gobierno escolar?","El rector, el consejo directivo y el consejo académico (art. 142)."],["¿Qué se agrega en la media académica?","Ciencias económicas, ciencias políticas y filosofía (art. 31)."],["¿Quién puede ser personero estudiantil?","Un estudiante del último grado que ofrezca la institución, elegido por los estudiantes."]]},
+{id:"pei",ico:"🧭",c:"#5f3dc4",titulo:"PEI y Decreto 1075 de 2015",corto:"PEI · 1075",sub:"Proyecto Educativo Institucional y Decreto Único Reglamentario",
+ vis:`<div class="vt">El PEI y las 4 áreas de gestión (Guía 34)</div>
+ <div class="ges"><div><b>🧭</b>Directiva<br><span class="muted">rumbo, liderazgo, gobierno escolar</span></div><div><b>📖</b>Académica<br><span class="muted">plan de estudios, evaluación, aula</span></div><div><b>🗂️</b>Administrativa y financiera<br><span class="muted">recursos, talento humano, matrícula</span></div><div><b>🤝</b>De la comunidad<br><span class="muted">inclusión, convivencia, familias</span></div><div class="c">PEI</div></div>
+ <div class="vt" style="margin-top:18px">De dónde sale el PEI</div>
+ <div class="flow"><span>Ley 115 · art. 73</span><i>→</i><span>Decreto 1860 de 1994</span><i>→</i><span>compilado en el Decreto 1075 de 2015</span></div>`,
+ idea:"El PEI es la carta de navegación de cada colegio, donde se expresan sus principios, su modelo pedagógico, su plan de estudios, su sistema de evaluación y su manual de convivencia. El Decreto 1075 de 2015 es el Decreto Único Reglamentario del Sector Educación, que compila en un solo texto los decretos del sector.",
+ puntos:["Se construye con participación de toda la comunidad educativa (estudiantes, docentes, directivos, padres, egresados y administrativos) y lo adopta el consejo directivo.","Debe responder a las necesidades del contexto (estudiantes, comunidad local, región y país) y ser concreto, factible y evaluable.","Contenidos principales: principios y fundamentos, análisis de la situación institucional, objetivos, estrategia pedagógica, plan de estudios y criterios de evaluación, manual de convivencia y órganos del gobierno escolar, entre otros.","El plan de mejoramiento institucional sale de la autoevaluación institucional.","El Decreto 1075 de 2015 compila, entre otros, el 1860 de 1994, el 1290 de 2009, el 1421 de 2017 y el 1965 de 2013; por eso pueden citar artículos con numeración tipo 2.3.3.…"],
+ cifras:[["Art. 73","Artículo de la Ley 115 que exige el PEI"],["1860","Decreto de 1994 que lo reglamentó"],["4","Áreas de gestión de la Guía 34"],["1075","Número del Decreto Único del sector"]],
+ ojo:"Si preguntan quién adopta el PEI, la respuesta es el consejo directivo; quien lo construye es la comunidad educativa. El SIEE y el manual de convivencia forman parte del PEI.",
+ tarjetas:[["¿Qué artículo de la Ley 115 crea el PEI?","El artículo 73."],["¿Quién adopta el PEI?","El consejo directivo, después de construirlo con la participación de la comunidad educativa."],["¿Qué es el Decreto 1075 de 2015?","El Decreto Único Reglamentario del Sector Educación, que compila los decretos reglamentarios del sector."],["¿Cuáles son las 4 áreas de gestión institucional?","Directiva, académica, administrativa y financiera, y de la comunidad."],["¿Qué decreto reglamentó originalmente el PEI?","El Decreto 1860 de 1994 (art. 14), compilado hoy en el 1075 de 2015."]]},
+{id:"1290",ico:"📊",c:"#c2255c",titulo:"Decreto 1290 de 2009",corto:"Decreto 1290",sub:"Evaluación del aprendizaje y promoción de estudiantes",
+ vis:`<div class="vt">Escala nacional de valoración</div>
+ <div class="esc"><div><span class="b" style="width:92%;background:#2b8a3e">Superior</span></div><div><span class="b" style="width:74%;background:#5c940d;animation-delay:.1s">Alto</span></div><div><span class="b" style="width:56%;background:#e8a200;animation-delay:.2s">Básico</span></div><div><span class="b" style="width:34%;background:#c92a2a;animation-delay:.3s">Bajo</span><span class="muted">= no superó</span></div></div>
+ <div class="vt" style="margin-top:16px">3 ámbitos de evaluación</div>
+ <div class="circ"><div style="width:200px;height:200px;top:0;background:#e64980">Internacional (PISA)</div><div style="width:140px;height:140px;top:52px;background:#c2255c">Nacional (Saber)</div><div style="width:84px;height:84px;top:108px;background:#862e9c;align-items:center;padding:0;font-size:.7rem;text-align:center">Institu-<br>cional</div></div>`,
+ idea:"Reglamenta la evaluación y promoción de los estudiantes de básica y media; cada institución crea su propio Sistema Institucional de Evaluación de los Estudiantes (SIEE) dentro de unas reglas nacionales.",
+ puntos:["La evaluación institucional, la que se hace en el aula, es continua e integral.","Cada colegio define su escala y su equivalencia con la escala nacional.","El SIEE tiene 11 componentes, entre ellos criterios de evaluación y promoción, escala de valoración, estrategias de apoyo, periodicidad y estructura de informes, e instancias para reclamaciones.","El consejo directivo aprueba el SIEE, y la comunidad educativa participa en su construcción.","No existe un porcentaje nacional fijo de reprobación (el Decreto 230 de 2002 sí lo tenía y fue derogado).","Promoción anticipada: en el primer período, el consejo académico, con consentimiento de los padres, recomienda al consejo directivo la promoción del estudiante con desempeño superior; queda en acta y en el registro escolar.","Para graduarse como bachiller se deben cumplir los requisitos del PEI, incluido el servicio social estudiantil obligatorio."],
+ cifras:[["3","Ámbitos de evaluación"],["4","Desempeños de la escala nacional"],["11","Componentes del SIEE"],["1.er período","Momento de la promoción anticipada"]],
+ ojo:"Ante un padre que reclama una nota, la respuesta correcta sigue las instancias del SIEE (docente, coordinación, comisión de evaluación, consejo académico, consejo directivo) y no salta directamente a la Secretaría.",
+ tarjetas:[["¿Cuál es la escala nacional de valoración?","Desempeño superior, alto, básico y bajo."],["¿Qué significa SIEE y quién lo aprueba?","Sistema Institucional de Evaluación de los Estudiantes; lo aprueba el consejo directivo."],["¿Cuáles son los 3 ámbitos de evaluación?","Internacional, nacional (pruebas Saber) e institucional."],["¿Cuándo procede la promoción anticipada?","Durante el primer período, para estudiantes con desempeño superior, con recomendación del consejo académico al consejo directivo y consentimiento de los padres."],["¿Qué decreto derogó el 1290?","El Decreto 230 de 2002, que fijaba un porcentaje máximo de reprobación."]]},
+{id:"1620",ico:"🤝",c:"#e8590c",titulo:"Ley 1620 de 2013",corto:"Ley 1620",sub:"Sistema Nacional de Convivencia Escolar (Decreto 1965 de 2013)",
+ vis:`<div class="vt">Semáforo de situaciones</div>
+ <div class="sem"><div style="background:var(--ok-soft)"><div class="l" style="background:#40c057"></div><b>Tipo I</b>Conflicto esporádico, sin daño. Se resuelve con diálogo y mediación.</div><div style="background:var(--warn-soft)"><div class="l" style="background:#fab005"></div><b>Tipo II</b>Acoso o ciberacoso repetido, o daño sin incapacidad. Atención, padres y comité.</div><div style="background:var(--bad-soft)"><div class="l" style="background:#fa5252"></div><b>Tipo III</b>Presunto delito. El rector avisa de inmediato a la Policía.</div></div>
+ <div class="vt">Ruta de Atención Integral</div>
+ <div class="flow"><span>1 Promoción</span><i>→</i><span>2 Prevención</span><i>→</i><span>3 Atención</span><i>→</i><span>4 Seguimiento</span></div>`,
+ idea:"Crea el Sistema Nacional de Convivencia Escolar para promover los derechos humanos, la educación para la sexualidad y la prevención y mitigación de la violencia escolar; su herramienta central es la Ruta de Atención Integral.",
+ puntos:["El sistema funciona en 3 niveles: Comité Nacional, comités territoriales y el comité escolar de convivencia en cada institución.","El comité escolar lo preside el rector y lo integran el personero estudiantil, el docente con función de orientación, el coordinador, el presidente del consejo de padres, el presidente del consejo de estudiantes y un docente que lidere procesos de convivencia. Sesiona al menos cada dos meses.","Tipo I: conflictos manejados de forma inadecuada o situaciones esporádicas sin daño al cuerpo o a la salud.","Tipo II: agresión, acoso o ciberacoso que no es delito pero es repetido o sistemático, o que causa daño al cuerpo o a la salud sin incapacidad.","Tipo III: hechos que constituyen presuntos delitos; el rector informa de inmediato a la Policía Nacional.","Obliga a actualizar el manual de convivencia. La ley ha sido adicionada por normas posteriores (Ley 2383 de 2024 y Ley 2503 de 2025)."],
+ cifras:[["3","Tipos de situaciones"],["4","Componentes de la ruta"],["3","Niveles del sistema"],["7","Integrantes del comité escolar"],["2 meses","Frecuencia mínima de sesión del comité"]],
+ ojo:"La pregunta más común es clasificar un caso. Si hay un posible delito, es tipo III; si hay daño sin incapacidad o es repetido, es tipo II; si es un conflicto esporádico, es tipo I. Practica en el juego «Semáforo».",
+ tarjetas:[["¿Qué decreto reglamenta la Ley 1620?","El Decreto 1965 de 2013."],["¿Cuáles son los 4 componentes de la Ruta de Atención Integral?","Promoción, prevención, atención y seguimiento."],["¿Quién preside el comité escolar de convivencia?","El rector."],["Situación tipo III: ¿qué es y qué se hace?","Un hecho que constituye presunto delito; el rector informa de inmediato a la Policía Nacional."],["Burlas repetidas en redes, sin daño físico. ¿Qué tipo es?","Tipo II, porque es ciberacoso repetido que no constituye delito."]]},
+{id:"1098",ico:"🧒",c:"#0c8599",titulo:"Ley 1098 de 2006",corto:"Ley 1098",sub:"Código de la Infancia y la Adolescencia",
+ vis:`<div class="vt">Edades clave del código</div>
+ <div class="ruler">
+  <div class="rrow"><div style="left:0;width:33.3%;background:#66d9e8;color:#0b4f5a">1.ª infancia 0–6</div></div>
+  <div class="rrow"><div style="left:0;width:66.6%;background:#22b8cf">Niño o niña 0–12</div></div>
+  <div class="rrow"><div style="left:66.6%;width:33.4%;background:#0c8599">Adolescente 12–18</div></div>
+  <div class="axis"><span style="left:0">0</span><span style="left:33.3%">6</span><span style="left:66.6%">12</span><span style="left:77.7%">14</span><span style="left:83.3%">15</span><span style="left:100%">18</span></div>
+  <div class="mk"><div style="left:74%"><b>14</b>penal</div><div style="left:88%"><b>15</b>trabajo</div></div>
+ </div>
+ <div class="vt" style="margin-top:8px">Deberes de los colegios</div>
+ <div class="flow"><span>Art. 42 especiales</span><span>Art. 43 ética fundamental</span><span>Art. 44 complementarias</span><span>Art. 45 prohíbe castigos humillantes</span></div>`,
+ idea:"Garantiza la protección integral de niños, niñas y adolescentes, reconociéndolos como sujetos de derechos; para el docente es clave porque fija obligaciones concretas a las instituciones educativas.",
+ puntos:["Protección integral (art. 7): reconocerlos como sujetos de derechos, garantizar sus derechos, prevenir su amenaza o vulneración y restablecerlos.","Principios clave: interés superior (art. 8), prevalencia de sus derechos (art. 9) y corresponsabilidad de la familia, la sociedad y el Estado (art. 10).","Derecho a la educación (art. 28): obligatoria por parte del Estado en un año de preescolar y nueve de básica, gratuita en las instituciones estatales.","Los colegios deben detectar y reportar maltrato, abuso, consumo de sustancias o deserción (art. 44).","El restablecimiento de derechos está a cargo del defensor de familia (ICBF), el comisario de familia o el inspector de policía.","La responsabilidad penal para adolescentes aplica de 14 a 18 años; la edad mínima para trabajar es 15 años."],
+ cifras:[["0–12","Rango de edad de niño o niña"],["12–18","Rango de edad de adolescente"],["0–6","Rango de la primera infancia"],["14","Edad desde la que hay responsabilidad penal"],["15","Edad mínima para trabajar"],["Art. 45","Prohíbe sanciones crueles o humillantes"]],
+ ojo:"Si en un caso el docente sospecha maltrato o abuso, su deber es reportarlo a las autoridades (ICBF, comisaría de familia o Policía de Infancia y Adolescencia); no debe investigar por su cuenta ni esperar pruebas.",
+ tarjetas:[["¿Hasta qué edad se considera niño o niña?","Hasta los 12 años; de 12 a 18 es adolescente."],["¿Qué principio dice que los derechos de los niños prevalecen sobre los de los demás?","El principio de prevalencia de derechos (art. 9)."],["¿Qué artículo prohíbe sanciones crueles o humillantes en los colegios?","El artículo 45."],["¿Qué es la corresponsabilidad?","La concurrencia de la familia, la sociedad y el Estado en la atención, cuidado y protección de niños, niñas y adolescentes."],["¿Qué artículos fijan obligaciones a las instituciones educativas?","Los artículos 42, 43, 44 y 45."]]},
+{id:"1421",ico:"♿",c:"#2f9e44",titulo:"Decreto 1421 de 2017",corto:"Decreto 1421",sub:"Educación inclusiva para población con discapacidad y PIAR",
+ vis:`<div class="vt">Ciclo del PIAR durante el año</div>
+ <div class="cyc"><div><b>1</b>Matrícula sin discriminación y reporte en SIMAT</div><div><b>2</b>Valoración pedagógica del estudiante</div><div><b>3</b>PIAR con ajustes razonables · primer trimestre</div><div><b>4</b>Acta de acuerdo entre colegio y familia</div><div><b>5</b>Seguimiento en el aula con DUA</div><div><b>6</b>Informe anual de competencias</div></div>
+ <div class="loop">↻ El PIAR se actualiza cada año</div>`,
+ idea:"Reglamenta la atención educativa de estudiantes con discapacidad bajo el enfoque de educación inclusiva; la herramienta principal es el PIAR, que registra los ajustes razonables de cada estudiante.",
+ puntos:["Ningún establecimiento puede negar el cupo o la matrícula a un estudiante por su discapacidad.","Ajustes razonables: acciones, adaptaciones, estrategias, apoyos, recursos o modificaciones basadas en las necesidades específicas de cada estudiante.","Diseño Universal del Aprendizaje (DUA): planear desde el inicio clases accesibles para todos, con múltiples formas de presentar, participar y expresar lo aprendido.","El PIAR lo elaboran los docentes de aula con el docente de apoyo pedagógico, la familia y el estudiante.","El PIAR alimenta la historia escolar del estudiante.","El MEN publicó el instrumento del PIAR (Anexo 3) y sus instrucciones (Anexo 4); conviene revisarlos directamente."],
+ cifras:[["1.er trimestre","Plazo para elaborar el PIAR"],["Anual","Frecuencia de actualización del PIAR"],["Anexo 3","Formato del PIAR del MEN"],["Anexo 4","Instrucciones para diligenciar el PIAR"]],
+ ojo:"La respuesta correcta nunca es remitir al estudiante a otra institución o a un aula aparte; lo esperado es hacer ajustes razonables dentro del aula, con el PIAR y el apoyo del docente de apoyo pedagógico.",
+ tarjetas:[["¿Qué significa PIAR?","Plan Individual de Ajustes Razonables."],["¿Cuándo se elabora el PIAR?","Durante el primer trimestre del año escolar, y se actualiza cada año."],["¿Quiénes elaboran el PIAR?","Los docentes de aula con el docente de apoyo pedagógico, la familia y el estudiante."],["¿Qué es el DUA?","El Diseño Universal del Aprendizaje: planear clases accesibles para todos desde el principio."],["¿Puede un colegio negar la matrícula por discapacidad?","No; el Decreto 1421 lo prohíbe."]]},
+{id:"ref",ico:"🎯",c:"#9c36b5",titulo:"Lineamientos, Estándares y DBA",corto:"Referentes",sub:"Referentes de calidad del MEN",
+ vis:`<div class="vt">De lo general a lo específico</div>
+ <div class="fun"><div style="width:100%;background:#cc5de8"><b>Lineamientos curriculares</b>Enfoque y orientaciones de cada área</div><div style="width:78%;background:#ae3ec9"><b>Estándares Básicos de Competencias</b>Metas por grupos de grados (2006)</div><div style="width:56%;background:#862e9c"><b>DBA</b>Aprendizajes de cada grado (2015–2016)</div></div>
+ <div class="vt" style="margin-top:16px">Grupos de grados de los Estándares</div>
+ <div class="flow"><span>1.°–3.°</span><span>4.°–5.°</span><span>6.°–7.°</span><span>8.°–9.°</span><span>10.°–11.°</span></div>`,
+ idea:"Son los documentos que orientan qué deben aprender los estudiantes. Los Lineamientos dan el enfoque, los Estándares fijan metas por grupos de grados y los DBA concretan los aprendizajes de cada grado.",
+ puntos:["Lineamientos curriculares: orientaciones epistemológicas, pedagógicas y curriculares de cada área, con base en el artículo 78 de la Ley 115.","Estándares Básicos de Competencias (2006): lo que los estudiantes deben saber y saber hacer; existen para lenguaje, matemáticas, ciencias naturales, ciencias sociales y competencias ciudadanas, además de inglés (Guía 22).","Derechos Básicos de Aprendizaje (DBA): aprendizajes estructurantes para cada grado, publicados desde 2015 (versión 2 en 2016) para lenguaje, matemáticas, ciencias naturales, ciencias sociales y transición.","Cada DBA tiene un enunciado, evidencias de aprendizaje y un ejemplo. No son un currículo, sino un apoyo para que cada colegio construya el suyo.","Las mallas de aprendizaje y las orientaciones pedagógicas complementan estos referentes."],
+ cifras:[["2006","Año de los Estándares Básicos de Competencias"],["2015–2016","Años de los DBA (v1 y v2)"],["5","Grupos de grados de los Estándares"],["3","Partes de cada DBA"]],
+ ojo:"Si preguntan cuál referente detalla los aprendizajes de un grado específico, son los DBA; si preguntan por grupos de grados, son los Estándares; si preguntan por el enfoque del área, son los Lineamientos.",
+ tarjetas:[["Orden de lo general a lo específico","Lineamientos curriculares → Estándares Básicos de Competencias → DBA."],["¿Qué son los DBA?","Derechos Básicos de Aprendizaje, es decir, aprendizajes estructurantes que se esperan en cada grado."],["¿Cómo se agrupan los Estándares?","Por grupos de grados: 1.°–3.°, 4.°–5.°, 6.°–7.°, 8.°–9.° y 10.°–11.°."],["¿Qué partes tiene un DBA?","Enunciado, evidencias de aprendizaje y ejemplo."],["¿Qué definen los Estándares Básicos de Competencias?","Lo que los estudiantes deben saber y saber hacer en cada área al terminar un grupo de grados."]]}
+];
+
+const QUIZ = [
+ {t:"1278",q:"Un profesional en biología (no licenciado) gana el concurso y es nombrado en período de prueba. ¿Qué debe acreditar al terminar ese período?",o:["Una maestría en educación","Un programa de pedagogía o un posgrado en educación","Cinco años de experiencia docente","Nada, el título profesional es suficiente"],a:1,e:"El Decreto Ley 1278 exige al profesional no licenciado acreditar un programa de pedagogía o un posgrado en educación al terminar el período de prueba."},
+ {t:"1278",q:"¿Cuál es el puntaje mínimo para que un docente supere la evaluación del período de prueba?",o:["50 %","60 %","70 %","80 %"],a:1,e:"Los docentes necesitan 60 %; los directivos docentes, 70 %."},
+ {t:"1278",q:"Un docente del 1278 obtiene evaluación anual de desempeño no satisfactoria dos años seguidos. ¿Qué ocurre?",o:["Recibe un plan de mejoramiento indefinido","Baja un grado en el escalafón","Es excluido del escalafón y retirado del servicio","Pierde la prima de servicios"],a:2,e:"Dos evaluaciones de desempeño no satisfactorias consecutivas implican la exclusión del escalafón y el retiro del servicio."},
+ {t:"1278",q:"Un docente con maestría quiere pasar del grado 2 al grado 3. ¿Qué necesita además del título?",o:["Solo radicar el título","Superar la evaluación de competencias con más del 80 %","Tener 10 años de servicio","Aprobar un nuevo concurso de méritos"],a:1,e:"El ascenso de grado y la reubicación de nivel salarial requieren superar la evaluación de competencias con más del 80 %."},
+ {t:"115",q:"¿Qué órgano del gobierno escolar se encarga de orientar la parte pedagógica de la institución?",o:["Consejo directivo","Consejo de padres","Consejo académico","Comité de convivencia"],a:2,e:"El consejo académico es la instancia de orientación pedagógica; el consejo directivo es la instancia de dirección y participación."},
+ {t:"115",q:"¿Cuántos grados tiene la educación básica según la Ley 115?",o:["5","9","11","12"],a:1,e:"La básica tiene 9 grados: primaria (5) y secundaria (4)."},
+ {t:"115",q:"Una familia de otra religión pide que su hija no reciba la clase de educación religiosa. ¿Qué es lo correcto?",o:["Negarlo, porque es un área obligatoria","Aceptarlo, porque ningún estudiante puede ser obligado a recibirla","Exigir un concepto del ICBF","Pedir autorización a la Secretaría de Educación"],a:1,e:"La institución debe ofrecer el área, pero se respeta la libertad de cultos y ningún estudiante puede ser obligado a recibirla."},
+ {t:"pei",q:"¿Quién adopta el PEI de una institución educativa oficial?",o:["El rector","La Secretaría de Educación","El consejo directivo","El consejo académico"],a:2,e:"La comunidad educativa participa en su construcción y el consejo directivo lo adopta."},
+ {t:"pei",q:"¿Qué es el Decreto 1075 de 2015?",o:["El nuevo estatuto docente","El Decreto Único Reglamentario del Sector Educación","La norma de evaluación de estudiantes","El código de convivencia escolar"],a:1,e:"Compila en un solo decreto las normas reglamentarias del sector educativo, incluidos el 1860, el 1290, el 1421 y el 1965."},
+ {t:"pei",q:"Según la Guía 34 del MEN, ¿cuáles son las áreas de gestión institucional?",o:["Académica y financiera","Directiva, académica, administrativa y financiera, y de la comunidad","Pedagógica, convivencial y curricular","Rectoría, coordinación y docencia"],a:1,e:"La Guía 34 organiza la gestión institucional en 4 áreas: directiva, académica, administrativa y financiera, y de la comunidad."},
+ {t:"1290",q:"¿Cuál es la escala de valoración nacional del Decreto 1290?",o:["Excelente, sobresaliente, aceptable, insuficiente, deficiente","Superior, alto, básico, bajo","De 1 a 5","Aprobado y reprobado"],a:1,e:"La escala nacional tiene 4 desempeños: superior, alto, básico y bajo. Cada colegio fija su equivalencia numérica."},
+ {t:"1290",q:"Una estudiante de 4.° muestra desempeño superior en todas las áreas durante el primer período. ¿Qué procede?",o:["Esperar al final del año","El consejo académico, con consentimiento de los padres, recomienda al consejo directivo su promoción anticipada","El rector la promueve directamente","Se requiere autorización de la Secretaría de Educación"],a:1,e:"Así se tramita la promoción anticipada en el Decreto 1290, y la decisión queda en acta y en el registro escolar."},
+ {t:"1290",q:"¿Quién aprueba el Sistema Institucional de Evaluación de los Estudiantes (SIEE)?",o:["El consejo académico","El consejo directivo","El Ministerio de Educación","La asamblea de padres"],a:1,e:"El consejo directivo aprueba el SIEE, y la comunidad educativa participa en su construcción."},
+ {t:"1290",q:"Un padre no está de acuerdo con la nota final de su hijo. ¿Cuál es el camino adecuado?",o:["Poner una tutela de inmediato","Ir directamente a la Secretaría de Educación","Seguir las instancias de reclamación definidas en el SIEE, empezando por el docente","Pedir al personero que cambie la nota"],a:2,e:"El SIEE define las instancias, procedimientos y mecanismos de reclamación, que inician con el docente del área."},
+ {t:"1620",q:"Dos estudiantes discuten en el descanso y se empujan una vez, sin lesiones. ¿Qué tipo de situación es?",o:["Tipo I","Tipo II","Tipo III","No aplica la Ley 1620"],a:0,e:"Es un conflicto esporádico, sin daño al cuerpo ni a la salud; se maneja con diálogo y mediación dentro del colegio."},
+ {t:"1620",q:"Un estudiante recibe burlas e insultos de forma repetida en un grupo de WhatsApp del curso; no hay daño físico. ¿Qué tipo es?",o:["Tipo I","Tipo II","Tipo III","Es un asunto familiar"],a:1,e:"Es ciberacoso repetido o sistemático que no constituye delito, lo cual corresponde a una situación tipo II."},
+ {t:"1620",q:"Una docente conoce un caso de presunto abuso sexual a una estudiante. Según la ruta, ¿qué corresponde?",o:["Hacer una mediación entre las partes","Esperar al comité de convivencia del próximo mes","Situación tipo III: el rector informa de inmediato a la Policía Nacional y se activa la ruta con las autoridades","Citar al presunto agresor para confrontarlo"],a:2,e:"Las situaciones constitutivas de presuntos delitos son tipo III y exigen el reporte inmediato a las autoridades competentes."},
+ {t:"1620",q:"¿Cuáles son los componentes de la Ruta de Atención Integral para la Convivencia Escolar?",o:["Denuncia, sanción y cierre","Promoción, prevención, atención y seguimiento","Diagnóstico, intervención y evaluación","Planeación, ejecución y control"],a:1,e:"La ruta tiene 4 componentes: promoción, prevención, atención y seguimiento."},
+ {t:"1620",q:"¿Quién preside el comité escolar de convivencia?",o:["El coordinador","El docente orientador","El rector","El personero estudiantil"],a:2,e:"El rector preside el comité escolar de convivencia."},
+ {t:"1098",q:"Un docente nota marcas de golpes recurrentes en un estudiante y sospecha maltrato en casa. ¿Qué debe hacer?",o:["Hablar con los padres y no reportar","Esperar a tener pruebas suficientes","Reportarlo a las autoridades competentes (ICBF, comisaría de familia o Policía de Infancia y Adolescencia)","Llamar la atención al estudiante"],a:2,e:"El artículo 44 del Código de la Infancia y la Adolescencia obliga a las instituciones a detectar y reportar oportunamente los casos de maltrato."},
+ {t:"1098",q:"Según la Ley 1098, ¿quién es adolescente?",o:["Toda persona de 10 a 18 años","Toda persona de 12 a 18 años","Toda persona de 14 a 21 años","Toda persona de 13 a 17 años"],a:1,e:"Niño o niña es de 0 a 12 años y adolescente de 12 a 18 años."},
+ {t:"1098",q:"Un docente deja a un estudiante sin descanso y lo expone frente al curso como castigo. ¿Qué norma está vulnerando?",o:["El artículo 45 de la Ley 1098, que prohíbe sanciones crueles, humillantes o degradantes","El Decreto 1290","La Ley 115, artículo 23","Ninguna, es una medida pedagógica"],a:0,e:"El artículo 45 prohíbe imponer sanciones que conlleven maltrato físico o psicológico, o que sean humillantes o degradantes."},
+ {t:"1098",q:"¿Qué principio establece que la familia, la sociedad y el Estado comparten la protección de los niños?",o:["Interés superior","Prevalencia de derechos","Corresponsabilidad","Protección integral"],a:2,e:"La corresponsabilidad (art. 10) es la concurrencia de estos tres actores en la atención, cuidado y protección."},
+ {t:"1421",q:"Un estudiante con discapacidad auditiva llega a mitad de año. ¿Qué debe hacer la institución?",o:["Negar el cupo porque no hay intérprete","Remitirlo a una institución especial","Matricularlo y elaborar su PIAR con ajustes razonables","Ubicarlo en un grado inferior"],a:2,e:"El Decreto 1421 prohíbe negar el cupo por discapacidad y exige garantizar ajustes razonables mediante el PIAR."},
+ {t:"1421",q:"¿En qué plazo se elabora el PIAR?",o:["En la primera semana de clases","Durante el primer trimestre del año escolar","Al finalizar el año escolar","Cada vez que el estudiante pierda un período"],a:1,e:"Se elabora durante el primer trimestre del año escolar y se actualiza anualmente."},
+ {t:"1421",q:"¿Quiénes participan en la elaboración del PIAR?",o:["Solo el docente de apoyo","El rector y el coordinador","Los docentes de aula con el docente de apoyo pedagógico, la familia y el estudiante","Un médico especialista"],a:2,e:"El PIAR es un trabajo conjunto de docentes de aula, docente de apoyo, familia y estudiante."},
+ {t:"1421",q:"Una docente planea su clase desde el inicio con videos subtitulados, material concreto y varias formas de evaluación para todos. ¿Qué enfoque aplica?",o:["Diseño Universal del Aprendizaje (DUA)","Currículo flexible por grados","Educación especial segregada","Promoción anticipada"],a:0,e:"El DUA busca que la planeación sea accesible para todos desde el principio, con diversas formas de representación, participación y expresión."},
+ {t:"ref",q:"Un docente necesita saber qué aprendizajes concretos se esperan en matemáticas de 3.°. ¿Qué referente consulta?",o:["Lineamientos curriculares","Derechos Básicos de Aprendizaje (DBA)","Ley 115","Decreto 1290"],a:1,e:"Los DBA describen los aprendizajes estructurantes de cada grado."},
+ {t:"ref",q:"¿Cómo se organizan los Estándares Básicos de Competencias?",o:["Grado por grado","Por grupos de grados","Por períodos académicos","Por niveles de desempeño"],a:1,e:"Se organizan por grupos de grados: 1.°–3.°, 4.°–5.°, 6.°–7.°, 8.°–9.° y 10.°–11.°."},
+ {t:"ref",q:"¿Cuál es el orden de los referentes de calidad, de lo más general a lo más específico?",o:["DBA, Estándares, Lineamientos","Estándares, Lineamientos, DBA","Lineamientos, Estándares, DBA","Lineamientos, DBA, Estándares"],a:2,e:"Los Lineamientos dan el enfoque del área, los Estándares fijan metas por grupos de grados y los DBA detallan cada grado."}
+];
+QUIZ.forEach((q,i)=>q.id="q"+i);
+
+const CLASIFICA=[
+ {s:"Dos estudiantes se insultan una sola vez durante un partido, sin golpes.",a:1,e:"Es un conflicto esporádico, sin daño al cuerpo ni a la salud."},
+ {s:"Un grupo excluye y se burla de un compañero todos los días desde hace un mes.",a:2,e:"Es acoso escolar repetido y sistemático que no constituye delito."},
+ {s:"Un adulto envía mensajes de contenido sexual a una estudiante de 13 años.",a:3,e:"Es un presunto delito contra la libertad, integridad y formación sexual; se reporta de inmediato a la Policía."},
+ {s:"Discusión entre dos estudiantes por el turno en la fila del restaurante escolar.",a:1,e:"Es un conflicto puntual, manejable con diálogo y mediación."},
+ {s:"Publican varias veces fotos editadas de un estudiante en redes para ridiculizarlo.",a:2,e:"Es ciberacoso repetido que no constituye delito."},
+ {s:"Un estudiante empuja a otro, que cae y sufre un raspón leve atendido en enfermería, sin incapacidad.",a:2,e:"Hay daño al cuerpo sin generar incapacidad, por eso es tipo II."},
+ {s:"Un estudiante hiere a otro con un arma blanca.",a:3,e:"Las lesiones personales con arma constituyen presunto delito."},
+ {s:"Un estudiante vende sustancias psicoactivas dentro del colegio.",a:3,e:"El tráfico de estupefacientes es un presunto delito; se informa a la Policía."}
+];
+const ORDENES=[
+ {id:"ingreso",t:"Ruta de ingreso (Decreto 1278)",items:["Inscripción al concurso","Presentación de las pruebas","Lista de elegibles","Nombramiento en período de prueba","Evaluación del período de prueba","Inscripción en el escalafón"]},
+ {id:"ruta",t:"Ruta de Atención Integral (Ley 1620)",items:["Promoción","Prevención","Atención","Seguimiento"]},
+ {id:"niveles",t:"Niveles educativos (Ley 115)",items:["Preescolar","Básica primaria","Básica secundaria","Media"]},
+ {id:"refs",t:"Referentes, de lo general a lo específico",items:["Lineamientos curriculares","Estándares Básicos de Competencias","Derechos Básicos de Aprendizaje"]}
+];
+const PARES=[["Decreto Ley 1278 de 2002","Estatuto de Profesionalización Docente"],["Ley 115 de 1994","Ley General de Educación"],["Decreto 1075 de 2015","Decreto Único Reglamentario del sector"],["Decreto 1290 de 2009","Evaluación y promoción de estudiantes"],["Ley 1620 de 2013","Sistema Nacional de Convivencia Escolar"],["Ley 1098 de 2006","Código de la Infancia y la Adolescencia"],["Decreto 1421 de 2017","Educación inclusiva y PIAR"],["Decreto 1965 de 2013","Reglamenta la Ley 1620"]];
+
+const BADGES=[
+ {id:"b1",e:"🌱",n:"Primer paso",d:"Estudiar 1 tema",f:s=>leidos(s)>=1},
+ {id:"b2",e:"📘",n:"Mitad del camino",d:"Estudiar 4 temas",f:s=>leidos(s)>=4},
+ {id:"b3",e:"🏆",n:"Todos los temas",d:"Estudiar los 8 temas",f:s=>leidos(s)>=8},
+ {id:"b4",e:"💯",n:"Quiz perfecto",d:"Un quiz sin errores",f:s=>s.perfecto},
+ {id:"b5",e:"🔥",n:"Racha de 3",d:"3 días seguidos",f:s=>racha(s)>=3},
+ {id:"b6",e:"🚦",n:"Experto en convivencia",d:"Semáforo sin errores",f:s=>(s.juegos.clasifica||0)>=100},
+ {id:"b7",e:"🧩",n:"Buen ojo",d:"Relaciona sin errores",f:s=>(s.juegos.relaciona||0)>=100},
+ {id:"b8",e:"🐘",n:"Memoria de elefante",d:"Saber todas las tarjetas",f:s=>todasCards().every(k=>s.cards[k]==="k")},
+ {id:"b9",e:"⭐",n:"Nivel 5",d:"Llegar a 400 XP",f:s=>s.xp>=400}
+];
+
+// ======================= ESTADO Y GUARDADO =======================
+const LS="cd_estado_v2";
+function nuevo(){return {v:2,t:0,xp:0,leido:{},resp:{},cards:{},juegos:{},dias:[],perfecto:false,badges:{}}}
+let S=nuevo();
+try{const l=localStorage.getItem(LS);if(l)S=Object.assign(nuevo(),JSON.parse(l))}catch(e){}
+let saveMode="local",docRef=null,remoteReady=false,saving=false,pend=false,tmr=null;
+
+function hoy(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function marcarDia(){const h=hoy();if(!S.dias.includes(h)){S.dias.push(h);S.dias=S.dias.slice(-60)}}
+function racha(s){const set=new Set(s.dias);let d=new Date(),n=0;const f=x=>x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");if(!set.has(f(d)))d.setDate(d.getDate()-1);while(set.has(f(d))){n++;d.setDate(d.getDate()-1)}return n}
+function leidos(s){return TEMAS.filter(t=>s.leido[t.id]).length}
+function todasCards(){const r=[];TEMAS.forEach(t=>t.tarjetas.forEach((c,i)=>r.push(t.id+"-"+i)));return r}
+
+function guardar(){
+  S.t=Date.now();marcarDia();
+  try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
+  revisarBadges();
+  if(docRef&&remoteReady){clearTimeout(tmr);tmr=setTimeout(flush,700)}
+}
+async function flush(){
+  if(!docRef||!remoteReady)return;
+  if(saving){pend=true;return}
+  saving=true;
+  try{await docRef.set(JSON.parse(JSON.stringify(S)));setSave("cloud")}catch(e){setSave("local")}
+  saving=false;if(pend){pend=false;flush()}
+}
+function setSave(m){saveMode=m;document.querySelectorAll(".save").forEach(el=>{el.className="save "+m;el.querySelector("span").textContent=m==="cloud"?"Avance guardado en tu cuenta de Claude":"Avance guardado en este dispositivo"})}
+
+(async()=>{
+  try{
+    const c=window.claude;if(!c||!c.use){setSave("local");return}
+    const [db,user]=await Promise.all([c.use("db"),c.use("user")]);
+    if(!db||!user){setSave("local");return}
+    const id=await user.id();if(!id){setSave("local");return}
+    const ref=db.doc("data/users/"+id+"/progreso");
+    let timer=setTimeout(()=>setSave("local"),10000);
+    const snap=await ref.get();clearTimeout(timer);
+    docRef=ref;
+    if(snap.exists){
+      const r=snap.data();
+      if((r.t||0)>(S.t||0)){S=Object.assign(nuevo(),JSON.parse(JSON.stringify(r)));try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}rerender()}
+    }
+    remoteReady=true;setSave("cloud");
+    if(!snap.exists||(S.t||0)>((snap.data()||{}).t||0))flush();
+  }catch(e){setSave("local")}
+})();
+
+// ======================= UTILIDADES =======================
+const $=s=>document.querySelector(s);
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._x);t._x=setTimeout(()=>t.classList.remove("on"),2200)}
+function xp(n,msg){S.xp+=n;guardar();toast("+"+n+" XP"+(msg?" · "+msg:""))}
+function revisarBadges(){BADGES.forEach(b=>{if(!S.badges[b.id]&&b.f(S)){S.badges[b.id]=hoy();setTimeout(()=>toast(b.e+" ¡Insignia desbloqueada! "+b.n),900);try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}})}
+function dominio(id){
+  const t=TEMAS.find(x=>x.id===id);const qs=QUIZ.filter(q=>q.t===id);
+  const acc=qs.filter(q=>S.resp[q.id]===1).length/qs.length;
+  const kc=t.tarjetas.filter((c,i)=>S.cards[id+"-"+i]==="k").length/t.tarjetas.length;
+  return Math.round((S.leido[id]?30:0)+acc*50+kc*20);
+}
+function dominioTotal(){return Math.round(TEMAS.reduce((a,t)=>a+dominio(t.id),0)/TEMAS.length)}
+function ring(p,size,stroke,color,txtColor,label){
+  const r=(size-stroke)/2,c=2*Math.PI*r,off=c*(1-p/100);
+  return `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${txtColor==='#fff'?'rgba(255,255,255,.2)':'var(--soft)'}" stroke-width="${stroke}"/><circle cx="${size/2}" cy="${size/2}" r="${r}" fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 ${size/2} ${size/2})" style="transition:stroke-dashoffset .8s"/><text x="50%" y="${label?'47%':'50%'}" text-anchor="middle" dominant-baseline="middle" font-weight="900" font-size="${size/4.2}" fill="${txtColor}">${p}%</text>${label?`<text x="50%" y="68%" text-anchor="middle" font-size="${size/10}" fill="${txtColor}" opacity=".8">${label}</text>`:""}</svg>`;
+}
+function modal(html){$("#mcard").innerHTML=html;$("#modal").classList.add("on")}
+function cerrarModal(){$("#modal").classList.remove("on")}
+$("#modal").addEventListener("click",e=>{if(e.target.id==="modal")cerrarModal()});
+
+// ======================= NAVEGACIÓN =======================
+let vista="inicio";
+function ir(v,sub){
+  vista=v;document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-"+v));
+  const tab=v==="tema"?"temas":v==="juego"?"juegos":v;
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v===tab));
+  window.scrollTo(0,0);
+  if(v==="inicio")rInicio();if(v==="temas")rTemas();if(v==="juegos")rJuegos();
+  if(v==="tarjetas")rTarjetas(sub);if(v==="quiz")rQuizMenu(sub);
+}
+$("#tabbar").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ir(b.dataset.v)});
+function rerender(){if(vista==="inicio")rInicio();else if(vista==="temas")rTemas();else if(vista==="juegos")rJuegos()}
+
+// ======================= INICIO =======================
+function rInicio(){
+  const d=dominioTotal(),lv=Math.floor(S.xp/100)+1,pl=S.xp%100,rc=racha(S);
+  const sug=TEMAS.slice().sort((a,b)=>dominio(a.id)-dominio(b.id))[0];
+  $("#v-inicio").innerHTML=`
+  <div class="card hero">
+    <div class="top">${ring(d,104,10,"#ffd166","#fff","dominio")}
+      <div><h1>¡Hola, futuro docente! 👋</h1><p>Concurso Docente · guía de estudio</p></div></div>
+    <div class="stats">
+      <div class="stat"><b>⚡ ${S.xp}</b><span>XP</span></div>
+      <div class="stat"><b>🔥 ${rc}</b><span>${rc===1?"día seguido":"días seguidos"}</span></div>
+      <div class="stat"><b>📚 ${leidos(S)}/8</b><span>temas</span></div>
+    </div>
+    <div class="lvl">Nivel ${lv} · faltan ${100-pl} XP para el nivel ${lv+1}<div class="lvlbar"><div style="width:${pl}%"></div></div></div>
+  </div>
+
+  <div class="card" style="display:flex;gap:12px;align-items:center;cursor:pointer" id="sug">
+    <div style="flex:0 0 48px;height:48px;border-radius:14px;background:${sug.c};display:flex;align-items:center;justify-content:center;font-size:1.5rem">${sug.ico}</div>
+    <div style="flex:1"><div class="muted" style="font-weight:700">Te recomiendo seguir con</div><b>${sug.titulo}</b></div><div style="font-size:1.4rem;color:var(--muted)">›</div>
+  </div>
+
+  <div class="card"><h3>Dominio por tema</h3><p class="muted" style="margin:-6px 0 6px">Sube al leer el tema, acertar el quiz y saberte las tarjetas.</p>
+  ${TEMAS.map(t=>{const p=dominio(t.id);return `<div class="mbar" data-t="${t.id}"><div class="ico" style="background:${t.c}22">${t.ico}</div><div class="nm"><b>${t.corto}</b><div class="track"><div style="width:${p}%;background:${t.c}"></div></div></div><div class="pc">${p}%</div></div>`}).join("")}
+  </div>
+
+  <div class="card"><h3>Insignias</h3><div class="badges">${BADGES.map(b=>`<div class="badge ${S.badges[b.id]?"on":""}"><span class="e">${b.e}</span>${b.n}<div class="muted" style="font-size:.68rem;font-weight:600">${b.d}</div></div>`).join("")}</div></div>
+
+  <div class="card"><details><summary>📋 Cómo se califica el concurso ›</summary>
+   <p class="muted">Tabla del video (estructura del concurso anterior). Confirma los porcentajes en el Acuerdo y el Anexo Técnico oficial de la CNSC.</p>
+   <div class="weights"><div style="width:55%;background:#1d5c4d">Aptitudes 55 %</div><div style="width:5%;background:#8a6d3b"></div><div style="width:30%;background:#d9480f">Antecedentes 30 %</div><div style="width:10%;background:#5b6b8c">10 %</div></div>
+   <table><tr><th>Prueba</th><th>Carácter</th><th>Docente</th><th>Directivo</th></tr>
+   <tr><td>Aptitudes y competencias básicas</td><td>Eliminatoria</td><td>55 %<br><span class="muted">mín. 60/100</span></td><td>55 %<br><span class="muted">mín. 70/100</span></td></tr>
+   <tr><td>Psicotécnica</td><td>Clasificatoria</td><td>5 %</td><td>10 %</td></tr>
+   <tr><td>Valoración de antecedentes</td><td>Clasificatoria</td><td>30 %</td><td>25 %</td></tr>
+   <tr><td>Entrevista</td><td>Clasificatoria</td><td>10 %</td><td>10 %</td></tr></table>
+   <p class="muted" style="margin-bottom:0">Si no se alcanzan los 60 puntos en la prueba eliminatoria, las demás no cuentan; por eso estas normas son lo más importante.</p>
+  </details></div>
+
+  <div class="card"><div class="row"><div class="save ${saveMode}"><i></i><span>${saveMode==="cloud"?"Avance guardado en tu cuenta de Claude":"Avance guardado en este dispositivo"}</span></div><button class="btn" id="reset" style="padding:7px 12px;font-size:.8rem">Reiniciar</button></div></div>`;
+  $("#sug").onclick=()=>abrirTema(sug.id);
+  document.querySelectorAll(".mbar").forEach(m=>m.onclick=()=>abrirTema(m.dataset.t));
+  $("#reset").onclick=()=>{modal(`<h3>¿Reiniciar todo el avance?</h3><p class="muted">Se borrarán los temas marcados, las respuestas, las tarjetas, los XP y las insignias. Esta acción no se puede deshacer.</p><div class="cta"><button class="btn" id="mc">Cancelar</button><button class="btn p" id="mo" style="background:var(--bad);border-color:var(--bad)">Sí, reiniciar</button></div>`);$("#mc").onclick=cerrarModal;$("#mo").onclick=()=>{S=nuevo();guardar();cerrarModal();rInicio();toast("Avance reiniciado")}};
+}
+
+// ======================= TEMAS =======================
+function rTemas(){
+  $("#v-temas").innerHTML=`<h2>📚 Temas del concurso</h2><div class="tgrid">${TEMAS.map((t,i)=>`<button class="tcard" data-t="${t.id}"><div class="ico" style="background:${t.c}">${t.ico}</div><div class="mini">${ring(dominio(t.id),42,5,t.c,"var(--ink)")}</div><b>${t.titulo}</b><span>${t.sub}</span>${S.leido[t.id]?'<div class="done">✅</div>':""}</button>`).join("")}</div>`;
+  document.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>abrirTema(b.dataset.t));
+}
+function abrirTema(id){
+  const t=TEMAS.find(x=>x.id===id);
+  const el=$("#v-tema");el.style.setProperty("--tc",t.c);
+  el.innerHTML=`<button class="back" id="bk">‹ Temas</button>
+  <div class="dhead" style="background:linear-gradient(135deg,${t.c},${t.c}cc)"><small>${t.ico} Tema ${TEMAS.indexOf(t)+1} de 8</small><h2>${t.titulo}</h2><p>${t.sub}</p></div>
+  <div class="card"><h3>💡 Idea central</h3><div class="idea">${t.idea}</div></div>
+  <div class="card">${t.vis}</div>
+  <div class="card"><h3>🔢 Pon a prueba tu memoria</h3><p class="muted" style="margin:-6px 0 10px">Piensa la respuesta y toca cada casilla para comprobarla.</p><div class="cifras">${t.cifras.map(c=>`<button class="cifra"><span class="q">${c[1]}</span><span class="a">${c[0]}</span><span class="h">toca para ver 👆</span></button>`).join("")}</div></div>
+  <div class="card"><h3>📌 Puntos clave</h3><ul class="pts">${t.puntos.map(p=>`<li>${p}</li>`).join("")}</ul></div>
+  <div class="card ojo"><span class="e">⚠️</span><div><b>Ojo en el examen.</b> ${t.ojo}</div></div>
+  <div class="card">
+   <button class="btn full ${S.leido[id]?"":"p"}" id="mk">${S.leido[id]?"✅ Tema estudiado (toca para desmarcar)":"Marcar como estudiado · +10 XP"}</button>
+   <div class="cta" style="margin-top:8px"><button class="btn" id="gc">🃏 Tarjetas</button><button class="btn" id="gq">✏️ Quiz del tema</button></div>
+  </div>`;
+  $("#bk").onclick=()=>ir("temas");
+  el.querySelectorAll(".cifra").forEach(c=>c.onclick=()=>c.classList.toggle("show"));
+  $("#mk").onclick=()=>{if(S.leido[id]){delete S.leido[id];guardar();toast("Tema desmarcado")}else{S.leido[id]=hoy();xp(10,"¡Tema estudiado!")}abrirTema(id)};
+  $("#gc").onclick=()=>ir("tarjetas",id);$("#gq").onclick=()=>{ir("quiz");iniciarQuiz(id)};
+  vista="tema";document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-tema"));
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v==="temas"));window.scrollTo(0,0);
+}
+
+// ======================= JUEGOS =======================
+function estrellas(p){const n=p>=100?3:p>=70?2:p>0?1:0;return "★".repeat(n)+"☆".repeat(3-n)}
+function rJuegos(){
+  const J=[["clasifica","🚦","#e8590c","Semáforo de convivencia","Clasifica casos en tipo I, II o III (Ley 1620)"],["relaciona","🧩","#5f3dc4","Relaciona la norma","Une cada norma con su tema"],["ordena","🔢","#1864ab","Ordena los pasos","Pon en orden rutas y niveles"]];
+  $("#v-juegos").innerHTML=`<h2>🎮 Juegos</h2><p class="muted" style="margin-top:-6px">Aprende jugando; cada partida da XP y tu mejor resultado queda guardado.</p><div class="games">${J.map(j=>`<button class="card game" data-g="${j[0]}"><div class="gi" style="background:${j[2]}22">${j[1]}</div><div style="flex:1"><b>${j[3]}</b><span>${j[4]}</span><div class="stars">${estrellas(S.juegos[j[0]]||0)} <span class="muted">${S.juegos[j[0]]!=null?"mejor: "+S.juegos[j[0]]+" %":"sin jugar"}</span></div></div></button>`).join("")}</div>`;
+  document.querySelectorAll(".game").forEach(b=>b.onclick=()=>{vista="juego";document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-juego"));window.scrollTo(0,0);({clasifica:jClasifica,relaciona:jRelaciona,ordena:jOrdena})[b.dataset.g]()});
+}
+function finJuego(nombre,p,extra){
+  const prev=S.juegos[nombre];if(prev==null||p>prev)S.juegos[nombre]=p;
+  xp(p>=100?25:15,p>=100?"¡Perfecto!":"Juego completado");
+  $("#v-juego").innerHTML=`<button class="back" id="bk">‹ Juegos</button><div class="card" style="text-align:center"><div style="font-size:3rem">${p>=100?"🏆":p>=70?"🎉":"💪"}</div>${ring(p,120,11,"var(--brand)","var(--ink)")}<div class="stars" style="font-size:1.6rem;margin:6px 0">${estrellas(p)}</div><p class="muted">${extra}</p><div class="cta"><button class="btn" id="ot">Otros juegos</button><button class="btn p" id="rp">Jugar de nuevo</button></div></div>`;
+  $("#bk").onclick=$("#ot").onclick=()=>ir("juegos");
+  $("#rp").onclick=()=>({clasifica:jClasifica,relaciona:jRelaciona,ordena:jOrdena})[nombre]();
+}
+function jClasifica(){
+  const casos=mix(CLASIFICA);let i=0,ok=0;
+  const col={1:"#40c057",2:"#f08c00",3:"#fa5252"};
+  function paso(){
+    const c=casos[i];
+    $("#v-juego").innerHTML=`<button class="back" id="bk">‹ Juegos</button><div class="card"><div class="qtop"><b>🚦 Semáforo</b><span class="muted">${i+1} / ${casos.length}</span></div><div class="qbar">${casos.map((_,j)=>`<span class="${j<i?"ok":j===i?"cur":""}"></span>`).join("")}</div><div class="scen">${c.s}</div><div class="tipos">${[1,2,3].map(n=>`<button class="tipo" data-n="${n}" style="background:${col[n]}">Tipo ${"I".repeat(n)}<small>${n===1?"esporádico":n===2?"repetido o con daño":"presunto delito"}</small></button>`).join("")}</div><div id="fb"></div></div>`;
+    $("#bk").onclick=()=>ir("juegos");
+    document.querySelectorAll(".tipo").forEach(b=>b.onclick=()=>{
+      const n=+b.dataset.n,bien=n===c.a;if(bien)ok++;
+      document.querySelectorAll(".tipo").forEach(x=>{x.disabled=true;if(+x.dataset.n!==c.a)x.style.opacity=.3});
+      if(!bien)b.classList.add("shake");
+      $("#fb").innerHTML=`<div class="fb ${bien?"ok":"bad"}"><b>${bien?"¡Correcto!":"Era tipo "+"I".repeat(c.a)+"."}</b> ${c.e}</div><button class="btn p full" style="margin-top:10px" id="nx">${i<casos.length-1?"Siguiente caso":"Ver resultado"}</button>`;
+      $("#nx").onclick=()=>{i++;i<casos.length?paso():finJuego("clasifica",Math.round(ok/casos.length*100),ok+" de "+casos.length+" casos bien clasificados")};
+    });
+  }paso();
+}
+function jRelaciona(){
+  const izq=mix(PARES.map((p,i)=>({i,x:p[0]}))),der=mix(PARES.map((p,i)=>({i,x:p[1]})));
+  let sel=null,err=0,hechos=0;
+  $("#v-juego").innerHTML=`<button class="back" id="bk">‹ Juegos</button><div class="card"><div class="qtop"><b>🧩 Relaciona la norma</b><span class="muted" id="cnt">0 / ${PARES.length}</span></div><p class="muted" style="margin-top:0">Toca una norma y luego su tema.</p><div class="match"><div class="col">${izq.map(a=>`<button class="mt" data-s="L" data-i="${a.i}">${a.x}</button>`).join("")}</div><div class="col">${der.map(a=>`<button class="mt" data-s="R" data-i="${a.i}">${a.x}</button>`).join("")}</div></div></div>`;
+  $("#bk").onclick=()=>ir("juegos");
+  document.querySelectorAll(".mt").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("okk"))return;
+    if(!sel||sel.dataset.s===b.dataset.s){if(sel)sel.classList.remove("sel");sel=b;b.classList.add("sel");return}
+    if(sel.dataset.i===b.dataset.i){[sel,b].forEach(x=>{x.classList.remove("sel");x.classList.add("okk")});hechos++;$("#cnt").textContent=hechos+" / "+PARES.length;sel=null;
+      if(hechos===PARES.length)setTimeout(()=>finJuego("relaciona",Math.max(0,Math.round((PARES.length-err)/PARES.length*100)),err?err+(err===1?" error":" errores")+" en el camino":"¡Sin ningún error!"),500)}
+    else{err++;const a=sel;[a,b].forEach(x=>{x.classList.add("err","shake")});setTimeout(()=>{[a,b].forEach(x=>x.classList.remove("err","shake","sel"))},450);sel=null}
+  });
+}
+function jOrdena(){
+  let k=0,err=0;const sets=ORDENES;
+  function paso(){
+    const o=sets[k];let pos=0;const pool=mix(o.items);
+    $("#v-juego").innerHTML=`<button class="back" id="bk">‹ Juegos</button><div class="card"><div class="qtop"><b>🔢 ${o.t}</b><span class="muted">${k+1} / ${sets.length}</span></div><p class="muted" style="margin-top:0">Toca los pasos en el orden correcto.</p><div class="done-list" id="dl"></div><div class="pool" id="pl" style="margin-top:8px">${pool.map(x=>`<button class="it">${x}</button>`).join("")}</div></div>`;
+    $("#bk").onclick=()=>ir("juegos");
+    document.querySelectorAll("#pl .it").forEach(b=>b.onclick=()=>{
+      if(b.textContent===o.items[pos]){pos++;b.remove();const d=document.createElement("div");d.className="it okk";d.textContent=pos+". "+o.items[pos-1];$("#dl").appendChild(d);
+        if(pos===o.items.length){k++;setTimeout(()=>k<sets.length?paso():finJuego("ordena",Math.max(0,Math.round(100-err*8)),err?err+(err===1?" toque equivocado":" toques equivocados"):"¡Todo en orden a la primera!"),600)}}
+      else{err++;b.classList.remove("shake");void b.offsetWidth;b.classList.add("shake")}
+    });
+  }paso();
+}
+
+// ======================= TARJETAS =======================
+let C=[],ci=0,cfil="all",csolo=false;
+function rTarjetas(pre){
+  if(pre)cfil=pre;
+  $("#v-tarjetas").innerHTML=`<h2>🃏 Tarjetas de repaso</h2>
+  <select id="fs"><option value="all">Todos los temas</option>${TEMAS.map(t=>`<option value="${t.id}">${t.ico} ${t.titulo}</option>`).join("")}</select>
+  <label class="tog"><input type="checkbox" id="solo" ${csolo?"checked":""}> Solo las que me faltan por aprender</label>
+  <div id="cz"></div>`;
+  $("#fs").value=cfil;$("#fs").onchange=e=>{cfil=e.target.value;cargar()};$("#solo").onchange=e=>{csolo=e.target.checked;cargar()};
+  cargar();
+}
+function cargar(){
+  C=[];TEMAS.forEach(t=>{if(cfil==="all"||cfil===t.id)t.tarjetas.forEach((c,i)=>{const k=t.id+"-"+i;if(!csolo||S.cards[k]!=="k")C.push({k,t,f:c[0],b:c[1]})})});
+  C=mix(C);ci=0;showC();
+}
+function showC(){
+  const z=$("#cz");
+  const tot=C.length,sab=C.filter(c=>S.cards[c.k]==="k").length;
+  if(!tot){z.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2.6rem">🎉</div><b>¡Te sabes todas las tarjetas de este grupo!</b><p class="muted">Quita el filtro para repasarlas otra vez.</p></div>`;return}
+  if(ci>=tot){z.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2.6rem">✅</div><b>Ronda terminada</b><p class="muted">Te sabes ${sab} de ${tot} tarjetas de esta ronda.</p><button class="btn p" id="again">Otra ronda</button></div>`;$("#again").onclick=cargar;return}
+  const c=C[ci],st=S.cards[c.k];
+  z.innerHTML=`<div class="flip" id="fl"><div class="inner"><div class="face front"><small>${c.t.ico} ${c.t.corto}</small><span class="kstate">${st==="k"?"✅":st==="r"?"🔁":""}</span><p>${c.f}</p><span class="hint">toca para voltear</span></div><div class="face bk2" style="background:${c.t.c}"><small>Respuesta</small><p>${c.b}</p></div></div></div>
+  <div class="know"><button class="btn r" id="kr">🔁 Repasar</button><button class="btn k" id="kk">✅ La sabía</button></div>
+  <div class="row"><span class="muted">${ci+1} de ${tot}</span><div class="track" style="flex:1;margin:0 10px"><div style="width:${(ci)/tot*100}%;background:var(--brand)"></div></div><span class="muted">✅ ${Object.values(S.cards).filter(v=>v==="k").length}/${todasCards().length}</span></div>`;
+  $("#fl").onclick=()=>$("#fl").classList.toggle("on");
+  $("#kr").onclick=()=>{S.cards[c.k]="r";guardar();ci++;showC()};
+  $("#kk").onclick=()=>{const nuevoK=S.cards[c.k]!=="k";S.cards[c.k]="k";if(nuevoK)xp(2);else guardar();ci++;showC()};
+}
+
+// ======================= QUIZ =======================
+let Q=[],qi=0,qok=0,qmal=[],qtema="all";
+function rQuizMenu(){
+  const errs=QUIZ.filter(q=>S.resp[q.id]===0).length;
+  const resp=QUIZ.filter(q=>S.resp[q.id]!=null).length,bien=QUIZ.filter(q=>S.resp[q.id]===1).length;
+  $("#v-quiz").innerHTML=`<h2>✏️ Quiz de práctica</h2>
+  <div class="card" style="display:flex;gap:14px;align-items:center">${ring(Math.round(bien/QUIZ.length*100),84,9,"var(--brand)","var(--ink)")}<div><b>${bien} de ${QUIZ.length}</b> preguntas dominadas<div class="muted">${resp} respondidas al menos una vez</div></div></div>
+  <div class="qopts">
+   <button class="qopt" data-q="all">🎯 Simulacro con todos los temas <span>${QUIZ.length} preguntas</span></button>
+   ${errs?`<button class="qopt" data-q="err" style="border-color:var(--bad)">🔁 Repasar mis errores <span>${errs} pendientes</span></button>`:""}
+   ${TEMAS.map(t=>{const qs=QUIZ.filter(q=>q.t===t.id);const b=qs.filter(q=>S.resp[q.id]===1).length;return `<button class="qopt" data-q="${t.id}">${t.ico} ${t.corto} <span>${b}/${qs.length} ✓</span></button>`}).join("")}
+  </div>`;
+  document.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>iniciarQuiz(b.dataset.q));
+}
+function iniciarQuiz(t){
+  qtema=t;Q=mix(QUIZ.filter(q=>t==="all"||(t==="err"?S.resp[q.id]===0:q.t===t)));qi=0;qok=0;qmal=[];
+  document.querySelectorAll(".view").forEach(x=>x.classList.toggle("on",x.id==="v-quiz"));vista="quiz";
+  document.querySelectorAll("#tabbar button").forEach(b=>b.classList.toggle("on",b.dataset.v==="quiz"));
+  pregunta();
+}
+const marks=[];
+function pregunta(){
+  const q=Q[qi],t=TEMAS.find(x=>x.id===q.t);
+  $("#v-quiz").innerHTML=`<button class="back" id="bk">‹ Salir del quiz</button><div class="card"><div class="qtop"><span class="chip" style="background:${t.c}22;color:${t.c}">${t.ico} ${t.corto}</span><span class="muted">${qi+1} / ${Q.length}</span></div>
+  <div class="qbar">${Q.map((_,j)=>`<span class="${j<qi?(qmal.some(m=>m.q===Q[j])?"bad":"ok"):j===qi?"cur":""}"></span>`).join("")}</div>
+  <div class="qq">${q.q}</div>${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="L">${"ABCD"[i]}</span><span>${o}</span></button>`).join("")}<div id="qf"></div></div>`;
+  $("#bk").onclick=()=>ir("quiz");
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,ok=i===q.a;
+    document.querySelectorAll(".opt").forEach((x,j)=>{x.disabled=true;if(j===q.a)x.classList.add("ok");else if(j===i)x.classList.add("bad")});
+    if(ok){qok++;const nuevo=S.resp[q.id]!==1;S.resp[q.id]=1;if(nuevo)xp(5,"¡Correcto!");else{guardar();toast("¡Correcto! ✓")}}
+    else{S.resp[q.id]=0;qmal.push({q,i});b.classList.add("shake");guardar()}
+    $("#qf").innerHTML=`<div class="fb ${ok?"ok":"bad"}"><b>${ok?"¡Correcto!":"No es esa."}</b> ${q.e}</div><button class="btn p full" style="margin-top:10px" id="qn">${qi<Q.length-1?"Siguiente":"Ver resultado"}</button>`;
+    $("#qn").onclick=()=>{qi++;qi<Q.length?pregunta():resultado()};$("#qn").scrollIntoView({behavior:"smooth",block:"nearest"});
+  });
+}
+function resultado(){
+  const p=Math.round(qok/Q.length*100);
+  if(p===100&&Q.length>=3){S.perfecto=true;guardar()}
+  const msg=p>=80?"¡Muy bien preparado en estos temas!":p>=60?"Vas bien; repasa los temas donde fallaste.":"Repasa los temas y vuelve a intentarlo; la prueba eliminatoria exige al menos 60.";
+  $("#v-quiz").innerHTML=`<div class="card" style="text-align:center"><div style="font-size:2.6rem">${p>=80?"🏆":p>=60?"👍":"📖"}</div>${ring(p,130,12,p>=60?"var(--ok)":"var(--bad)","var(--ink)")}<div style="font-weight:800;margin-top:6px">${qok} de ${Q.length} correctas</div><p class="muted">${msg}</p><div class="cta"><button class="btn" id="qm">Menú del quiz</button><button class="btn p" id="qr">Repetir</button></div></div>
+  ${qmal.length?`<div class="card"><h3>Para repasar</h3>${qmal.map(w=>`<div class="rev"><b>${w.q.q}</b><div style="color:var(--bad)">✗ ${w.q.o[w.i]}</div><div style="color:var(--ok)">✓ ${w.q.o[w.q.a]}</div><div class="muted">${w.q.e}</div></div>`).join("")}</div>`:""}`;
+  $("#qm").onclick=()=>ir("quiz");$("#qr").onclick=()=>iniciarQuiz(qtema==="err"?"all":qtema);
+}
+
+ir("inicio");
+</script>
+</body>
+</html>
